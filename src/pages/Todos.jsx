@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import "../styles/pages/todos.css"
 import useGlobalReducer from "../hooks/useGlobalReducer"
 import { getAllTask } from "../services/apiTodos";
+import useHead from "../hooks/useHead";
 
 
 const initialStateTask = {
@@ -12,6 +13,8 @@ const initialStateTask = {
 const URL_BASE_TODO = "https://playground.4geeks.com/todo"
 
 const Todos = () => {
+    useHead({ title: "Todos | lista de tareas" })
+
     const { store, dispatch } = useGlobalReducer()
 
     const [task, setTask] = useState(initialStateTask)
@@ -51,6 +54,7 @@ const Todos = () => {
         }
     }
 
+    window.document.title = "Todos de Deimian"
 
 
     const saveTask = async (event) => {

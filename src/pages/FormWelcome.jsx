@@ -1,7 +1,13 @@
 import { useState } from "react"
 import useGlobalReducer from "../hooks/useGlobalReducer"
+import useHead from "../hooks/useHead";
 
 export const FormWelcome = () => {
+    useHead({
+        title:"Welcome",
+        metaDescripcion:"m"
+    })
+
     const { store, dispatch } = useGlobalReducer()
     
     const [newUser, setNewUser] = useState({

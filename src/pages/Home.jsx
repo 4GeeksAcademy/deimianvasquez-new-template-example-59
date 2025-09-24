@@ -1,13 +1,16 @@
 import { Link } from "react-router-dom";
 import useGlobalReducer from "../hooks/useGlobalReducer";
-
-
+import useHead from "../hooks/useHead";
 
 export const Home = () => {
-	
-	const {store} = useGlobalReducer()
-	
-	
+	useHead({ 
+		title: "Home | mi web deimian", 
+		metaDescripcion:"Este es el Home de mi web que maneja los datios " })
+
+
+	const { store } = useGlobalReducer()
+
+
 
 	return (
 		<div className="container">
